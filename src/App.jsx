@@ -31,54 +31,7 @@ const NAV_LINKS = [
   { label: 'Contact', href: '#contact' },
 ]
 
-const WA_NUMBER = '60123456789' // placeholder — replace with real WhatsApp number
-const WA_DISPLAY = '+60 12-345 6789'
-const EMAIL = 'lucaskhor18@gmail.com'
-const IG_HANDLE = '@vanta.supply'
-
-const waLink = (item) =>
-  `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
-    item ? `Hi VANTA! I'd like to order: ${item}` : 'Hi VANTA! I have a question about the drop.'
-  )}`
-
-const PRODUCTS = [
-  {
-    name: 'Oversized Tee — Cement',
-    price: 'RM 89',
-    tag: 'Bestseller',
-    image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80',
-  },
-  {
-    name: 'Heavy Hoodie — Onyx',
-    price: 'RM 159',
-    tag: '450gsm',
-    image: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=80',
-  },
-  {
-    name: 'Snapback — Volt Logo',
-    price: 'RM 69',
-    tag: 'One size',
-    image: 'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=900&q=80',
-  },
-  {
-    name: 'Canvas Tote — Blackout',
-    price: 'RM 59',
-    tag: 'Everyday',
-    image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=900&q=80',
-  },
-  {
-    name: 'Crew Socks — 3 Pack',
-    price: 'RM 39',
-    tag: 'Combed cotton',
-    image: 'https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?auto=format&fit=crop&w=900&q=80',
-  },
-  {
-    name: 'Chain — Sterling',
-    price: 'RM 79',
-    tag: 'Accessories',
-    image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=80',
-  },
-]
+import { PRODUCTS, WA_DISPLAY, EMAIL, IG_HANDLE, waLink } from './data.js'
 
 /* ----------------------------------------------------------------
    Navbar
@@ -1127,11 +1080,9 @@ function ShopGrid() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {PRODUCTS.map((p, i) => (
-            <a
-              key={i}
-              href={waLink(`${p.name} (${p.price})`)}
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              key={p.slug}
+              to={`/product/${p.slug}`}
               className="svc-tile group relative rounded-4xl overflow-hidden border border-white/10 bg-white/[0.03] hover:border-primary/60 transition-colors duration-500"
             >
               <div className="relative h-64 overflow-hidden">
@@ -1155,11 +1106,11 @@ function ShopGrid() {
                   <p className="text-white/55 text-sm mt-1 font-mono">{p.price}</p>
                 </div>
                 <span className="magnetic-btn shrink-0 inline-flex items-center gap-1.5 bg-primary text-deep text-xs font-bold px-4 py-2.5 rounded-full">
-                  <MessageCircle className="h-3.5 w-3.5" />
-                  Order
+                  View
+                  <ArrowUpRight className="h-3.5 w-3.5" />
                 </span>
               </div>
-            </a>
+            </Link>
           ))}
         </div>
       </div>
